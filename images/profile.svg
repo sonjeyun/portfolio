@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">프로필 일러스트</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#748ffc"/>
+      <stop offset="1" stop-color="#3b5bdb"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <!-- 몸 -->
+  <path d="M40 200c0-38 27-62 60-62s60 24 60 62z" fill="#edf2ff"/>
+  <!-- 목 -->
+  <rect x="88" y="118" width="24" height="24" rx="8" fill="#ffd8a8"/>
+  <!-- 얼굴 -->
+  <circle cx="100" cy="92" r="36" fill="#ffe8cc"/>
+  <!-- 머리카락 -->
+  <path d="M64 88c0-24 16-40 36-40s36 16 36 40c-8-10-20-16-36-16s-28 6-36 16z" fill="#343a40"/>
+  <!-- 눈 -->
+  <circle cx="87" cy="94" r="3.5" fill="#343a40"/>
+  <circle cx="113" cy="94" r="3.5" fill="#343a40"/>
+  <!-- 웃는 입 -->
+  <path d="M88 108q12 10 24 0" stroke="#343a40" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
