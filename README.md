@@ -12,7 +12,10 @@
 
 | 데스크톱 | 모바일 | 다크 모드 |
 | :---: | :---: | :---: |
-| ![데스크톱 화면](images/screenshots/desktop.png) | ![모바일 화면](images/screenshots/mobile.png) | ![다크 모드 화면](images/screenshots/dark.png) |
+| ![데스크톱 화면](<img width="1118" height="861" alt="image" src="https://github.com/user-attachments/assets/c2823840-001a-4af9-87c4-7babb2afd84a" />
+) | ![모바일 화면](<img width="1440" height="3088" alt="image" src="https://github.com/user-attachments/assets/b4fb5d03-73ff-4f1f-bb93-b073848877a6" />
+) | ![다크 모드 화면](<img width="1097" height="851" alt="image" src="https://github.com/user-attachments/assets/cc7bc004-3627-4ed9-864b-7b000f09b5f2" />
+) |
 
 <!-- 스크린샷: Chrome 개발자도구(F12) → 기기 툴바(Ctrl+Shift+M)로 캡처 후 images/screenshots/에 desktop.png, mobile.png, dark.png로 저장 -->
 
