@@ -17,8 +17,6 @@
 ) | ![다크 모드 화면](<img width="1097" height="851" alt="image" src="https://github.com/user-attachments/assets/cc7bc004-3627-4ed9-864b-7b000f09b5f2" />
 ) |
 
-<!-- 스크린샷: Chrome 개발자도구(F12) → 기기 툴바(Ctrl+Shift+M)로 캡처 후 images/screenshots/에 desktop.png, mobile.png, dark.png로 저장 -->
-
 <br>
 
 ## 🛠 사용 기술
