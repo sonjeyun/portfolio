@@ -73,6 +73,112 @@ HTML에는 `<div>`라는 태그가 있는데, 이름표가 없는 **빈 상자**
   그래서 휴대폰에서는 1칸, 넓은 모니터에서는 3~4칸으로 **알아서** 바뀝니다. 화면 크기마다 칸 수를 따로 적어 줄 필요가 없습니다. `min(100%, 280px)`은 화면이 280px보다 좁을 때 카드가 화면 밖으로 삐져나가지 않게 막아 줍니다.
 - **기술 카드 목록(`.skills__list`) → Grid**
   기술 카드도 여러 칸으로 놓이므로 같은 방식(`repeat(auto-fit, minmax(130px, 1fr))`)을 썼습니다. 반대로 카드 **안쪽**의 아이콘과 글자 정렬은 한 줄 배치라서 Flexbox를 썼습니다.
+
+### querySelector로 DOM을 선택하고 addEventListener로 이벤트를 연결하는 흐름
+
+**DOM이란?** 브라우저가 HTML을 읽고 만든 "화면에 있는 것들의 목록"입니다. JavaScript는 이 목록에서 요소를 찾아 화면을 바꿉니다.
+
+JavaScript가 버튼에 반응하는 과정은 **찾기 → 기다리기 → 실행하기** 세 단계입니다.
+
+```js
+// ① 찾기: 이름표(id)가 theme-toggle인 버튼을 찾는다
+const themeToggle = document.querySelector('#theme-toggle');
+
+// ② 기다리기: 이 버튼이 클릭되면
+themeToggle.addEventListener('click', () => {
+  // ③ 실행하기: 테마를 바꾼다
+  setTheme(theme === 'dark' ? 'light' : 'dark');
+});
+```
+
+| 순서 | 코드 | 쉬운 말 |
+| --- | --- | --- |
+| ① 찾기 | `querySelector('#theme-toggle')` | 다크 모드 버튼을 찾아라 |
+| ② 기다리기 | `addEventListener('click', ...)` | 누가 누르면 알려 달라 |
+| ③ 실행하기 | `{ setTheme(...) }` | 눌렸으니 테마를 바꿔라 |
+
+- `#`은 "id가 ~인 것", `.`은 "class가 ~인 것"을 찾으라는 뜻입니다.
+- 여러 개를 찾을 때는 `querySelectorAll`로 전부 찾고 `forEach`로 하나씩 이벤트를 연결합니다. (예: 메뉴 링크들)
+- HTML에 `onclick`을 쓰지 않은 이유: 모양(HTML)과 동작(JS)을 나눠 두면 나중에 고칠 곳을 찾기 쉽기 때문입니다.
+- `<script defer>`를 쓴 이유: HTML을 끝까지 읽은 뒤에 JS를 실행해야 버튼을 찾을 수 있기 때문입니다.
+###  화살표 함수, 구조분해 할당, 배열 메서드(map/filter)
+
+세 가지 모두 **같은 일을 더 짧고 읽기 쉽게** 쓰게 해 주는 문법입니다.
+
+**① 화살표 함수: 함수를 짧게 쓰는 방법**
+
+```js
+function double(x) { return x * 2; } // 옛날 방식
+const double = (x) => x * 2;          // 화살표 함수
+```
+
+- **왜 필요한가:** 클릭 이벤트나 배열 메서드에 넘기는 **작은 함수**를 한 줄로 쓸 수 있어 코드가 깔끔해집니다.
+- **제 코드:** `hamburger.addEventListener('click', () => setMenuOpen(!isMenuOpen));`
+
+**② 구조분해 할당: 객체에서 필요한 값만 꺼내기**
+
+```js
+const name = repo.name;          // 하나씩 꺼내기
+const language = repo.language;
+
+const { name, language } = repo; // 구조분해 할당으로 한 번에 꺼내기
+```
+
+- **왜 필요한가:** GitHub에서 받은 저장소 정보에는 항목이 수십 개 있지만, 카드에는 몇 개만 필요합니다. 필요한 것만 골라 꺼낼 수 있습니다.
+- **제 코드:** `toRepoModel`에서 `html_url: url`처럼 꺼내면서 이름을 짧게 바꾸기도 했습니다.
+
+**③ filter와 map: 배열(목록)을 다루는 도구**
+
+- **filter = 체로 거르기:** 조건에 맞는 것만 남깁니다.
+- **map = 하나씩 바꾸기:** 모든 항목을 다른 모양으로 바꿉니다.
+
+```js
+const repos = data
+  .filter(({ fork, archived }) => !fork && !archived) // 복사한 저장소, 보관된 저장소 제외
+  .map(toRepoModel);                                   // 카드에 쓰기 좋은 모양으로 변환
+
+projectsGrid.innerHTML = repos.map(createProjectCard).join(''); // 저장소 → 카드 HTML
+```
+
+- **왜 필요한가:** `for`문으로 빈 배열을 만들고 하나씩 넣는 것보다 짧고, "무엇을 남길지 / 어떻게 바꿀지"만 적으면 되어 실수가 적습니다. 원래 목록은 그대로 두고 새 목록을 만들어 줍니다.
+- 언어 필터 버튼을 누르면 `filter`로 해당 언어의 저장소만 남겨 보여 줍니다.
+
+
+###  fetch와 async/await로 데이터 가져오기, 로딩/성공/실패 표현
+
+- **fetch** = GitHub에 "저장소 목록 주세요" 하고 **요청(주문)** 하는 기능
+- **async / await** = 답이 올 때까지 **기다리는** 방법. 기다리는 동안에도 다른 버튼은 정상 동작합니다.
+- **try / catch** = 일단 **해 보고(try)**, 실패하면 **잡아서(catch)** 에러 화면을 보여 줍니다.
+
+```js
+const fetchRepos = async () => {
+  setProjectsState({ status: 'loading' });              // 1. 로딩 화면
+
+  try {
+    const response = await fetch(GITHUB_API_URL);       // 2. 요청하고 기다리기
+    if (!response.ok) throw new Error('...');           // 3. 실패 응답이면 catch로
+    const data = await response.json();                 // 4. 받은 데이터 읽기
+    setProjectsState({ status: 'success', repos: data }); // 5. 성공 화면
+  } catch (error) {
+    setProjectsState({ status: 'error' });              // 6. 실패 화면
+  }
+};
+```
+
+> 3번이 필요한 이유: fetch는 GitHub가 "없는 사용자예요(404)"라고 답해도 **답을 받았으니 성공**으로 칩니다. 그래서 `response.ok`로 진짜 성공인지 한 번 더 확인합니다.
+
+| 상태 | 화면 |
+| --- | --- |
+| `loading` | 스피너 + "프로젝트를 불러오는 중..." |
+| `success` | 프로젝트 카드 목록 |
+| `empty` | "표시할 프로젝트가 없습니다." |
+| `error` | "프로젝트를 불러올 수 없습니다." + [다시 시도] 버튼 |
+
+`status` 값 하나만 바꾸면 `renderProjects()`가 그 값을 보고 맞는 화면을 그립니다.
+
+(위 코드는 이해하기 쉽게 줄인 코드입니다.)
+
+
 <br>
 
 ## 📸 스크린샷
